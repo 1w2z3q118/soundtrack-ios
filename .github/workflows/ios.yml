@@ -1,0 +1,69 @@
+name: 声轨 iOS 构建（未签名 IPA）
+
+# 在 GitHub 的 macOS runner 上编译 Capacitor 工程，产出【未签名】IPA。
+# 为什么未签名：免费 Apple ID 自动签名需要交互式登录/二次验证，CI 里跑不通。
+# 未签名 IPA 下载到 Windows 后，用 Sideloadly / ESign 等工具做免费自签安装。
+# 若有 688 元/年开发者账号，见 ios/README.md 的「正式签名」一节改用签名导出。
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    timeout-minutes: 40
+
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: 安装依赖（按 lockfile 精确还原）
+        run: npm ci
+
+      - name: 同步 JS 音源层到前端目录
+        # 注意：必须是 ios/src/. 这种写法，否则会生成 assets/src/src/ 嵌套目录
+        run: |
+          mkdir -p assets/src
+          cp -R ios/src/. assets/src/
+
+      - name: 同步 Web 资源进原生工程（含 pod install）
+        run: npx cap sync ios
+
+      - name: 归档编译（关闭代码签名）
+        run: |
+          mkdir -p build
+          xcodebuild archive \
+            -workspace ios/App/App.xcworkspace \
+            -scheme App \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath build/App.xcarchive \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            PROVISIONING_PROFILE_SPECIFIER="" \
+            DEVELOPMENT_TEAM=""
+
+      - name: 手工打包成未签名 IPA
+        # 未签名的 .app 直接压缩成标准 IPA 结构，Sideloadly/ESign 可直接重签
+        run: |
+          mkdir -p build/ipa/Payload
+          cp -R build/App.xcarchive/Products/Applications/App.app build/ipa/Payload/
+          cd build/ipa
+          zip -qry ../soundtrack-ios-unsigned.ipa Payload
+          ls -lh ../soundtrack-ios-unsigned.ipa
+
+      - name: 上传 IPA 构件
+        uses: actions/upload-artifact@v4
+        with:
+          name: soundtrack-ios-unsigned
+          path: build/soundtrack-ios-unsigned.ipa
+          retention-days: 30

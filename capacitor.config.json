@@ -1,0 +1,14 @@
+{
+  "appId": "com.soundtrack.app",
+  "appName": "声轨",
+  "webDir": "assets",
+  "ios": {
+    "contentInset": "always",
+    "scheme": "App"
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
+}

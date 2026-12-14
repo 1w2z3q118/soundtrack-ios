@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#07090D">
+<title>声轨</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <div class="glow"></div>
+
+  <header class="hd">
+    <div class="logo"><i class="dot"></i>声轨<span class="tag">免费听</span></div>
+    <button class="icon-btn" id="btnTheme" aria-label="主题色">
+      <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z"/></svg>
+    </button>
+  </header>
+
+  <main id="scroll">
+
+    <!-- 搜索 -->
+    <section class="page on" id="pg-search">
+      <div class="sbox">
+        <svg class="si" viewBox="0 0 24 24"><path d="M10 18a8 8 0 1 1 5.3-2L21 21.7 19.7 23l-5.7-5.6A8 8 0 0 1 10 18zm0-2a6 6 0 1 0 0-12 6 6 0 0 0 0 12z"/></svg>
+        <input id="q" type="search" placeholder="搜歌曲、歌手，如「晴天」" autocomplete="off" enterkeyhint="search">
+        <button class="clear" id="qClear">×</button>
+      </div>
+
+      <div class="chips" id="chips"></div>
+
+      <div class="stitle"><h2 id="resTitle">发现</h2><span id="resHint">酷狗音源 · 免登录</span></div>
+      <div class="list" id="resList"></div>
+
+      <div class="empty" id="resEmpty">
+        <div class="em-ic">♪</div>
+        <b>搜点什么听听</b>
+        <span>免费曲目直接点开即播，会员曲目会自动帮你找免费版本</span>
+      </div>
+    </section>
+
+    <!-- 收藏 -->
+    <section class="page" id="pg-fav">
+      <div class="stitle first"><h2>我收藏的</h2><span id="favCount">0 首</span></div>
+      <div class="list" id="favList"></div>
+      <div class="empty small" id="favEmpty"><b>还没有收藏</b><span>在播放页点心形按钮就收进来了</span></div>
+
+      <div class="stitle"><h2>最近播放</h2><span id="hisCount">0 首</span></div>
+      <div class="list" id="hisList"></div>
+      <div class="empty small" id="hisEmpty"><b>暂无记录</b><span>听过的歌会自动记在这里</span></div>
+    </section>
+
+    <!-- 我的 -->
+    <section class="page" id="pg-me">
+      <div class="card hero">
+        <div class="hero-t">声轨 · 手机版</div>
+        <div class="hero-s">搜歌 · 免费在线播放 · 逐行歌词</div>
+        <div class="hero-row">
+          <div><b id="statFav">0</b><span>收藏</span></div>
+          <div><b id="statHis">0</b><span>听过</span></div>
+          <div><b id="verNum">1.5.6</b><span>版本</span></div>
+        </div>
+      </div>
+
+      <div class="stitle"><h2>主题色</h2><span>播放页与列表同步变化</span></div>
+      <div class="themes" id="themes"></div>
+
+      <div class="stitle"><h2>我的歌单</h2><span id="plCount">0 个</span><button class="mini-add" id="plNew">＋ 新建</button></div>
+      <div class="list" id="plLib"></div>
+      <div class="empty small" id="plEmpty"><b>还没有歌单</b><span>导入一次就永久存在，下次一键播放</span></div>
+
+      <div class="stitle"><h2>其它</h2></div>
+      <div class="card row-card" id="btnImport">
+        <div class="rc-l"><b>导入歌单</b><span>粘贴 QQ / 酷狗 / 酷我 / 咪咕分享链接，或粘贴曲目清单</span></div>
+        <svg class="arrow" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7z"/></svg>
+      </div>
+      <div class="card row-card" id="btnCache">
+        <div class="rc-l"><b>清理缓存</b><span id="cacheSub">封面、歌词、网页缓存</span></div>
+        <svg class="arrow" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7z"/></svg>
+      </div>
+      <div class="card row-card" id="btnClear">
+        <div class="rc-l"><b>清空播放记录</b><span>只清本机记录，不影响收藏</span></div>
+        <svg class="arrow" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7z"/></svg>
+      </div>
+      <div class="card row-card" id="btnQuit">
+        <div class="rc-l"><b>退出应用</b><span>停止播放并关闭后台服务</span></div>
+        <svg class="arrow" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7z"/></svg>
+      </div>
+
+      <div class="foot">音源：咪咕 / QQ / 酷狗 / 汽水 · 无需登录<br>会员曲目自动切换原唱音源</div>
+    </section>
+
+    <!-- 歌单详情 -->
+    <section class="page" id="pg-pl">
+      <div class="pl-head">
+        <button class="pl-back" id="plBack" aria-label="返回">
+          <svg viewBox="0 0 24 24"><path d="M14.7 5.3L8 12l6.7 6.7 1.4-1.4L10.8 12l5.3-5.3z"/></svg>
+        </button>
+        <div class="pl-tt">
+          <b id="plTitle">歌单</b>
+          <span id="plSub">0 首</span>
+        </div>
+      </div>
+      <div class="pl-acts">
+        <button class="btn-primary" id="plPlayAll">播放全部</button>
+        <button class="btn-ghost" id="plRename">重命名</button>
+        <button class="btn-ghost" id="plDel">删除歌单</button>
+      </div>
+      <div class="list" id="plTracks"></div>
+    </section>
+
+  </main>
+
+  <!-- 迷你播放条 -->
+  <div class="mini hide" id="mini">
+    <div class="cv" id="miniCv"></div>
+    <div class="m">
+      <div class="t" id="miniT">未在播放</div>
+      <div class="s" id="miniS">搜一首歌开始</div>
+    </div>
+    <button class="mbtn" id="miniToggle">
+      <svg class="ic-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      <svg class="ic-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+    </button>
+    <button class="mbtn" id="miniNext">
+      <svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM5 6l9 6-9 6z"/></svg>
+    </button>
+    <div class="mline" id="miniLine"></div>
+  </div>
+
+  <!-- 底部导航 -->
+  <nav class="tabbar">
+    <button class="on" data-tab="search">
+      <svg viewBox="0 0 24 24"><path d="M10 18a8 8 0 1 1 5.3-2L21 21.7 19.7 23l-5.7-5.6A8 8 0 0 1 10 18zm0-2a6 6 0 1 0 0-12 6 6 0 0 0 0 12z"/></svg>
+      <span>搜索</span>
+    </button>
+    <button data-tab="fav">
+      <svg viewBox="0 0 24 24"><path d="M12 20.3l-1.5-1.4C5.4 14.2 2 11.1 2 7.3 2 4.4 4.3 2 7.3 2c1.7 0 3.3.8 4.7 2.2C13.4 2.8 15 2 16.7 2 19.7 2 22 4.4 22 7.3c0 3.8-3.4 6.9-8.5 11.6L12 20.3z"/></svg>
+      <span>收藏</span>
+    </button>
+    <button data-tab="me">
+      <svg viewBox="0 0 24 24"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.5-8 5.5V21h16v-1.5c0-3-3.6-5.5-8-5.5z"/></svg>
+      <span>我的</span>
+    </button>
+  </nav>
+
+  <!-- 全屏播放页 -->
+  <div class="player" id="player">
+    <div class="p-bg" id="pBg"></div>
+    <div class="p-scrim"></div>
+
+    <div class="p-top">
+      <button class="p-ico" id="pDown">
+        <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="p-src" id="pSrc">正在播放</div>
+      <button class="p-ico" id="pAdd" aria-label="加入歌单">
+        <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"/></svg>
+      </button>
+      <button class="p-ico" id="pFav">
+        <svg viewBox="0 0 24 24"><path d="M12 20.3l-1.5-1.4C5.4 14.2 2 11.1 2 7.3 2 4.4 4.3 2 7.3 2c1.7 0 3.3.8 4.7 2.2C13.4 2.8 15 2 16.7 2 19.7 2 22 4.4 22 7.3c0 3.8-3.4 6.9-8.5 11.6L12 20.3z"/></svg>
+      </button>
+    </div>
+
+    <div class="p-main">
+      <div class="p-cover" id="pCover"><span id="pCoverTxt">声</span></div>
+      <div class="p-meta">
+        <div class="p-title" id="pTitle">未在播放</div>
+        <div class="p-artist" id="pArtist">搜一首歌开始</div>
+      </div>
+
+      <div class="p-prog">
+        <input type="range" id="pSeek" min="0" max="1000" value="0" step="1">
+        <div class="p-time"><span id="pCur">00:00</span><span id="pDur">00:00</span></div>
+      </div>
+
+      <div class="p-ctrl">
+        <button class="c-ico" id="pPrev">
+          <svg viewBox="0 0 24 24"><path d="M7 6h2.2v12H7zM19 6l-8.4 6L19 18z"/></svg>
+        </button>
+        <button class="c-big" id="pToggle">
+          <svg class="ic-play" viewBox="0 0 24 24"><path d="M9 6v12l10-6z"/></svg>
+          <svg class="ic-pause" viewBox="0 0 24 24"><path d="M8 6h3v12H8zM13 6h3v12h-3z"/></svg>
+        </button>
+        <button class="c-ico" id="pNext">
+          <svg viewBox="0 0 24 24"><path d="M15 6h2v12h-2zM5 6l8.4 6L5 18z"/></svg>
+        </button>
+      </div>
+
+      <div class="p-side">
+        <button id="optMode">
+          <span class="os-ic">播放</span><b id="modeVal">顺序</b>
+        </button>
+        <button id="optQueue">
+          <span class="os-ic">队列</span><b id="queueVal">0 首</b>
+        </button>
+        <button id="optSource">
+          <span class="os-ic">换源</span><b id="sourceVal">自动</b>
+        </button>
+        <button id="optEq">
+          <span class="os-ic">音效</span><b id="eqVal">标准</b>
+        </button>
+        <button id="optSpeed">
+          <span class="os-ic">倍速</span><b id="speedVal">1.0×</b>
+        </button>
+        <button id="optTimer">
+          <span class="os-ic">定时</span><b id="timerVal">关闭</b>
+        </button>
+      </div>
+
+      <div class="lyric" id="lyricBox">
+        <div class="lyric-empty">暂无歌词</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sheet-mask" id="importMask"></div>
+  <div class="sheet" id="importSheet">
+    <div class="sheet-head">
+      <b>导入歌单</b>
+      <button class="sheet-x" id="importClose" aria-label="关闭">
+        <svg viewBox="0 0 24 24"><path d="M6.4 5L5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6z"/></svg>
+      </button>
+    </div>
+    <textarea id="importInput" rows="3" placeholder="粘贴 QQ / 酷狗 / 酷我 / 咪咕歌单分享链接；或每行一行：歌名 - 歌手"></textarea>
+    <div class="sheet-actions">
+      <button class="btn-primary" id="importGo">解析歌单</button>
+    </div>
+  </div>
+
+  <div class="sheet-mask" id="optMask"></div>
+  <div class="sheet" id="optSheet">
+    <div class="sheet-head">
+      <b id="optTitle">选项</b>
+      <button class="sheet-x" id="optClose" aria-label="关闭">
+        <svg viewBox="0 0 24 24"><path d="M6.4 5L5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6z"/></svg>
+      </button>
+    </div>
+    <div class="opt-chips" id="optChips"></div>
+  </div>
+
+  <div class="sheet-mask" id="queueMask"></div>
+  <div class="sheet" id="queueSheet">
+    <div class="sheet-head">
+      <b>播放队列</b>
+      <button class="sheet-x" id="queueClear" aria-label="清空队列">
+        <svg viewBox="0 0 24 24"><path d="M6 19c0-1.1.9-2 2-2h8c1.1 0 2 .9 2 2v1H6v-1zM19 4H5l1.5-2h11L19 4zm-2 3 1.6 12.8-1.9.2L16 8H8l-.7 12-1.9-.2L7 7H5V5h14v2h-2z"/></svg>
+      </button>
+    </div>
+    <div class="queue-scroll" id="queueList"></div>
+    <div class="queue-empty" id="queueEmpty">队列为空，去搜索一首歌开始</div>
+  </div>
+
+  <div class="sheet-mask" id="plAddMask"></div>
+  <div class="sheet" id="plAddSheet">
+    <div class="sheet-head">
+      <b>加入歌单</b>
+      <button class="sheet-x" id="plAddClose" aria-label="关闭">
+        <svg viewBox="0 0 24 24"><path d="M6.4 5L5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6z"/></svg>
+      </button>
+    </div>
+    <div class="queue-scroll" id="plAddList"></div>
+    <div class="pl-add-new">
+      <input id="plAddInput" type="text" placeholder="新建歌单名称" maxlength="30">
+      <button class="btn-primary" id="plAddGo">新建并加入</button>
+    </div>
+  </div>
+
+  <div class="sheet-mask" id="sourceMask"></div>
+  <div class="sheet" id="sourceSheet">
+    <div class="sheet-head">
+      <b>切换音源</b>
+      <button class="sheet-x" id="sourceClose" aria-label="关闭">
+        <svg viewBox="0 0 24 24"><path d="M6.4 5L5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6z"/></svg>
+      </button>
+    </div>
+    <div class="queue-scroll" id="sourceList"></div>
+    <div class="queue-empty" id="sourceEmpty">正在查找其他音源…</div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+<script src="src/net.js"></script>
+<script src="src/sources/migu.js"></script>
+<script src="src/sources/kugou.js"></script>
+<script src="src/sources/qq.js"></script>
+<script src="src/sources/soda.js"></script>
+<script src="src/sources/playlist.js"></script>
+<script src="src/player.js"></script>
+<script src="src/native-shim.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "soundtrack-ios",
+  "version": "1.0.0",
+  "private": true,
+  "description": "声轨 iOS 壳：Capacitor 包裹现有前端 + 纯 JS 音源层",
+  "scripts": {
+    "sync": "cap sync ios",
+    "add:ios": "cap add ios",
+    "open:ios": "cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "6.2.4",
+    "@capacitor/ios": "6.2.4"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "6.2.4"
+  }
+}
