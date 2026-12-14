@@ -117,3 +117,27 @@ soundtrack-mobile/
 - 均衡器/低音增强：iOS 无对应公开 API，`native-shim.js` 中为空实现（UI 点「音效」只提示）。
 - 退出应用：Web 壳不能真正退出 iOS App，`quit()` 只停止播放。
 - 登录态：两版都未实现。
+
+---
+
+## 6. 网页版本地预览（Windows 可用）
+
+不想等 IPA 时，可先在浏览器里跑同一套前端：
+
+```bash
+cd soundtrack-mobile
+node dev-server.js          # 默认 http://127.0.0.1:8765
+```
+
+`dev-server.js` 只用 Node 内置模块，无需 `npm install`。它做三件事：
+
+1. 托管 `assets/` 静态文件；
+2. 用 `/__proxy` 反向代理音乐接口，绕开浏览器 CORS（仅监听 127.0.0.1，不会暴露到局域网）；
+3. 在返回 `index.html` 时注入一段适配脚本，把 `net.js` 的传输层指向代理。
+
+已验证：酷狗搜索接口经代理可正常返回曲目列表。网页版与 iOS 壳的差异：
+
+- 网页版的音频直链由浏览器直接播放；iOS 壳走原生 HTTP。某些带防盗链的源在网页版可能放不出来，真机反而正常。
+- 后台播放/锁屏控制只在 iOS 壳里生效。
+- `dev-server.js` **不会被打进 IPA**（不在 `assets/` 里，不参与 `cap sync`）。
+

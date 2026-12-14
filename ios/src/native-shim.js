@@ -61,7 +61,8 @@
 
   var audio = new Audio();
   audio.preload = 'auto';
-  audio.crossOrigin = 'anonymous';
+  // 原生壳里设为 anonymous 让 CapacitorHttp 接管；浏览器网页版不设，否则音频直链会被 CORS 拦
+  if (global.Capacitor) audio.crossOrigin = 'anonymous';
 
   var state = {
     queue: [],
